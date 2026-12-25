@@ -35,6 +35,8 @@ a {
 .container {
   width: min(1120px, calc(100% - 2rem));
   margin: 0 auto;
+ 
+
 }
 
 .section {
@@ -50,8 +52,8 @@ a {
   top: 0;
   z-index: 10;
   backdrop-filter: blur(10px);
-  background: rgba(244, 248, 255, 0.9);
-  border-bottom: 1px solid var(--border);
+  background:transparent;
+  border-bottom: 0px solid var(--border);
 }
 
 .nav {
@@ -60,11 +62,15 @@ a {
   justify-content: space-between;
   gap: 1rem;
   min-height: 72px;
+ 
+  
 }
 
 .brand {
   font-weight: 700;
   letter-spacing: 0.2px;
+  font-size: 1.6rem;
+  box-shadow: var(--shadow) 2px 2px 6px rgba(24, 33, 43, 0.12);
 }
 
 .nav-links {
@@ -74,11 +80,23 @@ a {
   color: var(--muted);
   font-size: 0.95rem;
 }
+.nav-links a {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  transition: 0.2s ease;
+  border:#18212b 1px solid;
+  background-color: #192f78;
+  color: #fff;
+
+}
 
 .nav-links a:hover,
 .text-link:hover,
 .footer a:hover {
-  color: var(--accent);
+  background: var(--accent-soft);
+color: black;
+border: 1px solid #ced3d8;
+box-shadow: var(--shadow) 2px 2px 6px rgba(24, 33, 43, 0.12);
 }
 
 .hero {
@@ -154,6 +172,34 @@ a {
   border-color: #c9d8f2;
 }
 
+.skill-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  animation: shimmerLeftRight 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.skill-card > * {
+  position: relative;
+  z-index: 1;
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -173,6 +219,18 @@ a {
 @keyframes floatSoft {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
+}
+
+@keyframes shimmerLeftRight {
+  0% {
+    left: -150%;
+  }
+  60% {
+    left: 150%;
+  }
+  100% {
+    left: 150%;
+  }
 }
 
 .eyebrow {
@@ -248,20 +306,46 @@ h2 {
   display: grid;
   gap: 1rem;
   align-content: start;
+  background-color: #140a52;
 }
 
 .stat {
   padding: 1rem;
   border-radius: 12px;
   background: var(--surface-alt);
+  animation: moveRight 4s ease alternate;
+  box-shadow:10px 10px 10px rgba(243, 243, 243, 0.877);}
+
+@Keyframes moveRight {
+ from { transform: translateX(100px); }
+    to { transform: translateX(-5px); }  
+   
+}
+.stat-2 {
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  animation: moveLeft 4s ease alternate;
+    box-shadow:10px 10px 10px rgba(243, 243, 243, 0.877);}
+
+
+@Keyframes moveLeft {
+ from { transform: translateX(-100px); }
+    to { transform: translateX(5px); }  
+   
+
 }
 
-.stat-label {
+.stat-label{
   display: block;
   color: var(--muted);
   font-size: 0.9rem;
   margin-bottom: 0.25rem;
 }
+
+
+
+
 
 .section-head {
   margin-bottom: 1.5rem;

@@ -24,7 +24,7 @@ function App() {
     <div className="site">
       <header className="topbar">
         <div className="container nav">
-          <a className="brand" href="#home">Amine Abdli</a>
+          <a className="brand" href="#home">Mouhamed Amine Abdli</a>
           <nav className="nav-links" aria-label="Navigation principale">
             <a href="#about">À propos</a>
             <a href="#skills">Compétences</a>
@@ -54,7 +54,7 @@ function App() {
                 <span className="stat-label">Spécialité</span>
                 <strong>Développement web full stack</strong>
               </div>
-              <div className="stat">
+              <div className="stat-2">
                 <span className="stat-label">Technologies clés</span>
                 <strong>React.js · Laravel · MySQL</strong>
               </div>
@@ -67,6 +67,9 @@ function App() {
         </section>
 
         <section id="about" className="section">
+          <div className="section-head">
+              
+            </div>
           <div className="container">
             <div className="section-head">
               <p className="eyebrow">À propos</p>
@@ -98,7 +101,7 @@ function App() {
             </div>
             <div className="grid skills-grid">
               {skills.map((group) => (
-                <article key={group.title} className="card animated-card">
+                <article key={group.title} className="card animated-card skill-card">
                   <h3>{group.title}</h3>
                   <ul className="tags" aria-label={group.title}>
                     {group.items.map((item) => (
