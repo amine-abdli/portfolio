@@ -1,22 +1,17 @@
 import { projects } from './data/projects'
 
 const skills = [
-  {
-    title: 'Front-end',
-    items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React.js', 'Bootstrap', 'Tailwind CSS', 'Responsive Design', 'UI/UX Design']
-  },
-  {
-    title: 'Back-end & API',
-    items: ['PHP', 'Laravel', 'Node.js', 'REST API', 'Python']
-  },
-  {
-    title: 'Bases de données',
-    items: ['MySQL', 'MongoDB', 'SQL']
-  },
-  {
-    title: 'Outils',
-    items: ['Git', 'GitHub', 'Linux', 'Figma']
-  }
+  { title: 'Front-end', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React.js', 'Bootstrap', 'Tailwind CSS', 'Responsive Design', 'UI/UX Design'] },
+  { title: 'Back-end & API', items: ['PHP', 'Laravel', 'Node.js', 'REST API', 'Python'] },
+  { title: 'Bases de données', items: ['MySQL', 'MongoDB', 'SQL'] },
+  { title: 'Outils', items: ['Git', 'GitHub', 'Linux', 'Figma'] }
+]
+
+const technologies = [
+  ['react', 'React'], ['larav', 'Laravel'], ['php', 'PHP'], ['mysql', 'MySQL'],
+  ['js', 'JavaScript'], ['html', 'HTML'], ['css', 'CSS'], ['python', 'Python'],
+  ['java', 'Java'], ['figma', 'Figma'], ['githu', 'GitHub'], ['jira', 'Jira'],
+  ['post', 'PostgreSQL'], ['vit', 'Vite'], ['tyl', 'Tailwind CSS']
 ]
 
 function App() {
@@ -24,7 +19,10 @@ function App() {
     <div className="site">
       <header className="topbar">
         <div className="container nav">
-          <a className="brand" href="#home">Mouhamed Amine Abdli</a>
+          <a className="brand" href="#home" aria-label="Retour à l'accueil">
+            <span className="brand-mark">AA</span>
+            <span>Mouhamed Amine Abdli</span>
+          </a>
           <nav className="nav-links" aria-label="Navigation principale">
             <a href="#about">À propos</a>
             <a href="#skills">Compétences</a>
@@ -38,8 +36,9 @@ function App() {
         <section id="home" className="hero section">
           <div className="container hero-grid">
             <div className="hero-content">
-              <p className="eyebrow fade-up delay-1">Développeur Web Full Stack</p>
+              <p className="eyebrow fade-up delay-1"><span className="status-dot"></span>Disponible pour collaborer</p>
               <h1 className="fade-up delay-2">Amine Abdli</h1>
+              <p className="role fade-up delay-2">Développeur Web Full Stack</p>
               <p className="lead fade-up delay-3">
                 Je conçois et développe des applications web modernes et performantes avec React et Laravel,
                 en accordant une attention particulière à la qualité, aux performances et à l'expérience utilisateur.
@@ -49,27 +48,26 @@ function App() {
                 <a className="button" href="https://github.com/amine-abdli" target="_blank" rel="noreferrer">GitHub</a>
               </div>
             </div>
-            <div className="hero-card" aria-label="Informations rapides">
-              <div className="stat">
-                <span className="stat-label">Spécialité</span>
-                <strong>Développement web full stack</strong>
-              </div>
-              <div className="stat-2">
-                <span className="stat-label">Technologies clés</span>
-                <strong>React.js · Laravel · MySQL</strong>
-              </div>
-              <div className="stat">
-                <span className="stat-label">Localisation</span>
-                <strong>Maroc</strong>
-              </div>
+            <div className="hero-profile fade-up delay-3" aria-label="Portrait d'Amine Abdli">
+              <div className="profile-glow"></div>
+              <img src="/profile.jpeg" alt="Amine Abdli" />
+              <div className="profile-badge badge-react">React</div>
+              <div className="profile-badge badge-laravel">Laravel</div>
+              <div className="profile-meta"><span>Localisation</span><strong>Maroc</strong></div>
             </div>
           </div>
         </section>
 
         <section id="about" className="section">
-          <div className="section-head">
-              
+          <div className="technology" aria-label="Technologies maîtrisées">
+            <div className="technology-track">
+              {[...technologies, ...technologies].map(([file, name], index) => (
+                <div className="technology-item" key={`${file}-${index}`} title={name}>
+                  <img src={`/logos/${file}.jpg`} alt={name} />
+                </div>
+              ))}
             </div>
+          </div>
           <div className="container">
             <div className="section-head">
               <p className="eyebrow">À propos</p>
@@ -101,12 +99,10 @@ function App() {
             </div>
             <div className="grid skills-grid">
               {skills.map((group) => (
-                <article key={group.title} className="card animated-card skill-card">
+                <article key={group.title} className="card skill-card">
                   <h3>{group.title}</h3>
                   <ul className="tags" aria-label={group.title}>
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
+                    {group.items.map((item) => <li key={item}>{item}</li>)}
                   </ul>
                 </article>
               ))}
@@ -126,7 +122,7 @@ function App() {
             </div>
             <div className="grid projects-grid">
               {projects.map((project) => (
-                <article key={project.title} className="card project-card animated-card">
+                <article key={project.title} className="card project-card">
                   <div className="project-top">
                     <span className="badge">{project.type}</span>
                     <h3>{project.title}</h3>
@@ -134,13 +130,9 @@ function App() {
                   </div>
                   <div>
                     <ul className="tags compact" aria-label={`Technologies ${project.title}`}>
-                      {project.tech.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
+                      {project.tech.map((item) => <li key={item}>{item}</li>)}
                     </ul>
-                    <a className="text-link" href={project.url} target="_blank" rel="noreferrer">
-                      Voir sur GitHub ↗
-                    </a>
+                    <a className="text-link" href={project.url} target="_blank" rel="noreferrer">Voir sur GitHub ↗</a>
                   </div>
                 </article>
               ))}
@@ -155,10 +147,7 @@ function App() {
               <h2>Entrer en contact</h2>
             </div>
             <div className="panel contact-panel">
-              <p>
-                N'hésitez pas à me contacter pour une opportunité, une collaboration ou pour échanger
-                autour d'un projet.
-              </p>
+              <p>N'hésitez pas à me contacter pour une opportunité, une collaboration ou pour échanger autour d'un projet.</p>
               <div className="contact-links">
                 <a href="mailto:amine06abdli@email.com">amine06abdli@email.com</a>
                 <a href="https://github.com/amine-abdli" target="_blank" rel="noreferrer">github.com/amine-abdli</a>
