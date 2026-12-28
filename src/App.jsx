@@ -139,7 +139,19 @@ function App() {
             </div>
           </div>
         </section>
-
+        <section id="download-cv" className="section alt cv-section">
+          <div className="container cv-content">
+            <div className="section-head">
+              <p className="eyebrow">Mon parcours</p>
+              <h2>Envie d'en savoir plus ?</h2>
+              <p className="muted">Téléchargez mon CV pour découvrir mon parcours et mes compétences.</p>
+            </div>
+            <a className="button primary install-cv" href="/foldrs%20cv/cv2027.pdf" download="CV-Amine-Abdli.pdf">
+              Télécharger mon CV
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </section>
         <section id="contact" className="section alt">
           <div className="container">
             <div className="section-head">
@@ -156,7 +168,6 @@ function App() {
             </div>
           </div>
         </section>
-        <button  className="install-cv">Télécharger mon CV</button>
       </main>
 
       <footer className="footer">

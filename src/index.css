@@ -178,6 +178,12 @@ h3 { font-size: 1.15rem; }
 .contact-panel > p { max-width: 600px; }
 .contact-links { display: flex; flex-direction: column; gap: 0.45rem; }
 .contact-links a { color: var(--accent); font-weight: 750; word-break: break-word; }
+.cv-section { text-align: center; }
+.cv-content { display: flex; flex-direction: column; align-items: center; }
+.cv-content .section-head { margin-bottom: 1.5rem; }
+.cv-content .section-head p:last-child { margin-top: 0; }
+.install-cv { gap: 0.7rem; }
+.install-cv span { font-size: 1.2rem; line-height: 1; }
 .footer { border-top: 1px solid var(--border); padding: 1.25rem 0; color: var(--muted); background: white; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .footer p { margin: 0; }
