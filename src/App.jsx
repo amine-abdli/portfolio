@@ -156,6 +156,7 @@ function App() {
             </div>
           </div>
         </section>
+        <button  className="install-cv">Télécharger mon CV</button>
       </main>
 
       <footer className="footer">
